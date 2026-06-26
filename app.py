@@ -180,16 +180,18 @@ CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap');
 
+/* ---- Opera GX "White Wolf" palette: dark charcoal + crisp white + icy accent ---- */
 :root{
-  --bg:#f4f6f8; --panel:#ffffff; --ink:#0a0e14; --muted:#5b6776;
-  --line:#d6dde6; --cyan:#00b4d8; --mag:#ff2e88; --grid:rgba(10,14,20,.05);
+  --bg:#16181d; --panel:#1e2128; --ink:#f6f8fb; --muted:#9aa6b4;
+  --line:#2c313b; --cyan:#e8eef5; --accent:#aebfd0; --mag:#ff5c7a;
+  --grid:rgba(255,255,255,.035);
 }
 .stApp{
   background:
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0/26px 26px,
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/26px 26px,
-    radial-gradient(1200px 600px at 80% -10%, rgba(0,180,216,.10), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(255,46,136,.08), transparent 60%),
+    radial-gradient(1200px 600px at 80% -10%, rgba(174,191,208,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(255,255,255,.04), transparent 60%),
     var(--bg);
   color:var(--ink);
   font-family:'Inter',sans-serif;
@@ -200,22 +202,22 @@ CSS = """
 .v-brand{
   font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:.18em;
   font-size:2.4rem;line-height:1;
-  background:linear-gradient(90deg,var(--ink),var(--cyan));
+  background:linear-gradient(90deg,#ffffff,var(--accent));
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
 .v-sub{font-family:'Share Tech Mono',monospace;color:var(--muted);
   letter-spacing:.25em;font-size:.72rem;text-transform:uppercase;margin-top:.35rem;}
 .v-tag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.66rem;
-  letter-spacing:.18em;color:var(--cyan);border:1px solid var(--line);
-  padding:.18rem .5rem;border-radius:4px;background:#fff;text-transform:uppercase;}
+  letter-spacing:.18em;color:var(--accent);border:1px solid var(--line);
+  padding:.18rem .5rem;border-radius:4px;background:var(--panel);text-transform:uppercase;}
 
 div[data-testid="stForm"], .v-card{
   background:var(--panel);border:1px solid var(--line);border-radius:14px;
-  box-shadow:0 1px 0 #fff inset, 0 10px 30px -18px rgba(10,14,20,.35);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 10px 30px -18px rgba(0,0,0,.6);
 }
 .v-card{padding:1rem 1.15rem;margin-bottom:.7rem;position:relative;overflow:hidden;}
 .v-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:linear-gradient(180deg,var(--cyan),var(--mag));opacity:.85;}
+  background:linear-gradient(180deg,#ffffff,var(--accent));opacity:.9;}
 .v-name{font-family:'Orbitron',sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:.04em;}
 .v-url{font-family:'Share Tech Mono',monospace;color:var(--muted);font-size:.78rem;}
 .v-field{font-family:'Share Tech Mono',monospace;font-size:.86rem;}
@@ -223,26 +225,27 @@ div[data-testid="stForm"], .v-card{
   text-transform:uppercase;color:var(--muted);}
 
 .stTextInput input, .stTextInput input:focus{
-  font-family:'Share Tech Mono',monospace !important;background:#fff !important;
+  font-family:'Share Tech Mono',monospace !important;background:#15171c !important;
   border:1px solid var(--line) !important;border-radius:8px !important;color:var(--ink) !important;}
-.stTextInput input:focus{box-shadow:0 0 0 3px rgba(0,180,216,.18) !important;
-  border-color:var(--cyan) !important;}
+.stTextInput input::placeholder{color:#5d6878 !important;}
+.stTextInput input:focus{box-shadow:0 0 0 3px rgba(174,191,208,.18) !important;
+  border-color:var(--accent) !important;}
 
 .stButton>button, .stDownloadButton>button{
   font-family:'Share Tech Mono',monospace !important;letter-spacing:.08em;
   border-radius:8px !important;border:1px solid var(--line) !important;
-  background:#fff !important;color:var(--ink) !important;transition:.15s;}
+  background:#1a1d23 !important;color:var(--ink) !important;transition:.15s;}
 .stButton>button:hover, .stDownloadButton>button:hover{
-  border-color:var(--cyan) !important;color:var(--cyan) !important;
-  box-shadow:0 0 0 3px rgba(0,180,216,.14) !important;transform:translateY(-1px);}
+  border-color:var(--accent) !important;color:#ffffff !important;
+  box-shadow:0 0 0 3px rgba(174,191,208,.14) !important;transform:translateY(-1px);}
 button[kind="primary"]{
-  background:linear-gradient(90deg,var(--ink),#16202c) !important;color:#eafdff !important;
-  border:1px solid var(--ink) !important;}
-button[kind="primary"]:hover{box-shadow:0 0 18px -4px var(--cyan) !important;color:#fff !important;}
+  background:linear-gradient(90deg,#f6f8fb,#cdd8e4) !important;color:#14171c !important;
+  border:1px solid #ffffff !important;font-weight:600 !important;}
+button[kind="primary"]:hover{box-shadow:0 0 18px -4px rgba(255,255,255,.5) !important;color:#000 !important;}
 
 .v-strength{font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.06em;}
 hr{border-color:var(--line);}
-.stExpander{border:1px solid var(--line) !important;border-radius:10px !important;background:#fff;}
+.stExpander{border:1px solid var(--line) !important;border-radius:10px !important;background:var(--panel);}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
